@@ -16,36 +16,21 @@ class TermTrainerUI:
         self.page.scroll = ft.ScrollMode.AUTO
         self.page.theme_mode = ft.ThemeMode.LIGHT
 
+    def _width(self) -> float:
+        return self.page.width or 800
+
     def _responsive_padding(self):
-        """Адаптивные отступы в зависимости от ширины экрана."""
-        width = self.page.window.width if hasattr(self.page.window, 'width') else self.page.width
-        if width is None:
-            width = 800
-        if width < 600:
+        if self._width() < 600:
             return ft.Padding.symmetric(horizontal=12, vertical=16)
         return ft.Padding.symmetric(horizontal=24, vertical=20)
 
     def _responsive_title_size(self):
-        """Адаптивный размер заголовка."""
-        width = self.page.window.width if hasattr(self.page.window, 'width') else self.page.width
-        if width is None:
-            width = 800
-        if width < 600:
-            return 22
-        return 26
+        return 22 if self._width() < 600 else 26
 
     def _responsive_game_title_size(self):
-        """Адаптивный размер заголовка игры."""
-        width = self.page.window.width if hasattr(self.page.window, 'width') else self.page.width
-        if width is None:
-            width = 800
-        if width < 600:
-            return 20
-        return 24
+        return 20 if self._width() < 600 else 24
 
-    # --- Утилиты ---
     def _wide_button(self, text: str, on_click, icon: str = ""):
-        """Кнопка с крупным текстом. Растягивается через Column(STRETCH)."""
         return ft.Button(
             content=ft.Text(f"{icon} {text}" if icon else text, size=16),
             on_click=on_click,
@@ -53,15 +38,13 @@ class TermTrainerUI:
         )
 
     def _menu_column(self, buttons: list) -> ft.Column:
-        """Колонка кнопок, растянутых по ширине."""
         return ft.Column(
             buttons,
             spacing=12,
             horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
         )
 
-    # --- Меню ---
-    def show_menu(self, e=None):
+    async def show_menu(self, e=None):
         self.page.controls.clear()
         self.page.add(
             ft.Container(
@@ -79,17 +62,15 @@ class TermTrainerUI:
                     self._wide_button("Сыграть", self.show_game, "🎮"),
                     self._wide_button("Добавить термин", self.show_add, "➕"),
                     self._wide_button("Все термины", self.show_all, "📋"),
-                    self._wide_button("Выход", self.show_menu, "🚪"),
                 ]),
                 padding=self._responsive_padding(),
-                width=400 if self.page.window.width and self.page.window.width > 600 else None,
+                width=400 if self._width() > 600 else None,
             ),
         )
         self.page.update()
 
-    # --- Игра ---
-    def show_game(self, e=None):
-        if self.storage.is_empty():
+    async def show_game(self, e=None):
+        if await self.storage.is_empty():
             self.page.controls.clear()
             self.page.add(
                 ft.Container(
@@ -105,7 +86,7 @@ class TermTrainerUI:
                         self._wide_button("← Назад", self.show_menu),
                     ]),
                     padding=self._responsive_padding(),
-                    width=300 if self.page.window.width and self.page.window.width > 600 else None,
+                    width=300 if self._width() > 600 else None,
                 ),
             )
             self.page.update()
@@ -124,14 +105,14 @@ class TermTrainerUI:
             text_align=ft.TextAlign.CENTER,
         )
 
-        def next_term(e=None):
-            result = self.game.next_term()
+        async def next_term(e=None):
+            result = await self.game.next_term()
             term_text.value = f"Термин: {result[0]}" if result else ""
             answer_text.value = ""
             self.page.update()
 
-        def reveal(e=None):
-            answer = self.game.reveal()
+        async def reveal(e=None):
+            answer = await self.game.reveal()
             if answer:
                 answer_text.value = f"✓ Ответ: {answer}"
                 self.page.update()
@@ -154,7 +135,7 @@ class TermTrainerUI:
                     self._wide_button("Следующий", next_term),
                 ]),
                 padding=self._responsive_padding(),
-                width=350 if self.page.window.width and self.page.window.width > 600 else None,
+                width=350 if self._width() > 600 else None,
             ),
             ft.Container(answer_text, margin=ft.Margin(top=16, bottom=16)),
             ft.Container(
@@ -162,19 +143,18 @@ class TermTrainerUI:
                     self._wide_button("← Назад", self.show_menu),
                 ]),
                 padding=self._responsive_padding(),
-                width=300 if self.page.window.width and self.page.window.width > 600 else None,
+                width=300 if self._width() > 600 else None,
             ),
         )
-        next_term()
+        await next_term()
 
-    # --- Добавление ---
-    def show_add(self, e=None):
+    async def show_add(self, e=None):
         term_field = ft.TextField(label="Термин")
         meaning_field = ft.TextField(label="Значение")
         msg = ft.Text()
 
-        def save(e=None):
-            ok = self.storage.add(term_field.value or "", meaning_field.value or "")
+        async def save(e=None):
+            ok = await self.storage.add(term_field.value or "", meaning_field.value or "")
             if ok:
                 msg.color = ft.Colors.GREEN
                 msg.value = f"Термин «{term_field.value.strip()}» сохранён!"
@@ -210,13 +190,12 @@ class TermTrainerUI:
                     ft.Container(msg, margin=ft.Margin(top=12)),
                 ], spacing=0),
                 padding=self._responsive_padding(),
-                width=400 if self.page.window.width and self.page.window.width > 600 else None,
+                width=400 if self._width() > 600 else None,
             ),
         )
         self.page.update()
 
-    # --- Просмотр ---
-    def _render_all_terms(self, terms_ctrl: ft.Column, msg_ctrl: ft.Text):
+    async def _render_all_terms(self, terms_ctrl: ft.Column, msg_ctrl: ft.Text):
         self.page.controls.clear()
         self.page.add(
             ft.Container(
@@ -230,7 +209,7 @@ class TermTrainerUI:
             ),
             ft.Container(height=16),
         )
-        terms = self.storage.all()
+        terms = await self.storage.all()
         if not terms:
             self.page.add(
                 ft.Container(
@@ -282,22 +261,22 @@ class TermTrainerUI:
                     self._wide_button("➕ Добавить", self.show_add),
                 ]),
                 padding=self._responsive_padding(),
-                width=400 if self.page.window.width and self.page.window.width > 600 else None,
+                width=400 if self._width() > 600 else None,
             ),
             ft.Container(msg_ctrl, margin=ft.Margin(top=12)),
         )
         self.page.update()
 
-    def _delete_term(self, e, term, msg_ctrl):
-        if self.storage.delete(term):
+    async def _delete_term(self, e, term, msg_ctrl):
+        if await self.storage.delete(term):
             msg_ctrl.value = f"Термин «{term}» удалён"
             msg_ctrl.color = ft.Colors.GREEN
         else:
             msg_ctrl.value = "Термин не найден."
             msg_ctrl.color = ft.Colors.RED
         terms_list = ft.Column(wrap=True, spacing=8)
-        self._render_all_terms(terms_list, msg_ctrl)
+        await self._render_all_terms(terms_list, msg_ctrl)
 
-    def show_all(self, e=None):
+    async def show_all(self, e=None):
         terms_list = ft.Column(wrap=True, spacing=8)
-        self._render_all_terms(terms_list, self.msg)
+        await self._render_all_terms(terms_list, self.msg)

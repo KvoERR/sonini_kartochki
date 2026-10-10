@@ -3,11 +3,13 @@ from backend import TermStorage
 from ui import TermTrainerUI
 
 
-def main(page: ft.Page):
-    storage = TermStorage("data.json")
+async def main(page: ft.Page):
+    prefs = ft.SharedPreferences()
+    page.services.append(prefs)
+    storage = TermStorage(prefs)
     app = TermTrainerUI(page, storage)
-    app.show_menu()
+    await app.show_menu()
 
 
 if __name__ == "__main__":
-    ft.app(target=main, view=ft.AppView.WEB_BROWSER, name="term-trainer")
+    ft.run(main, view=ft.AppView.WEB_BROWSER)

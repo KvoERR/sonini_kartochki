@@ -1,53 +1,51 @@
 import json
-import os
 from random import randint
+import flet as ft
 
 
 class TermStorage:
-    """Хранилище терминов. Отвечает только за данные и их сохранение."""
-
-    def __init__(self, file_path: str = "data.json"):
-        self.file_path = file_path
+    def __init__(self, prefs: ft.SharedPreferences):
+        self.prefs = prefs
         self._terms: dict[str, str] = {}
-        self.load()
+        self._loaded = False
 
-    def load(self) -> None:
-        if os.path.exists(self.file_path):
-            with open(self.file_path, "r", encoding="utf-8") as f:
-                self._terms = json.load(f).get("terms", {})
-        else:
-            self._terms = {}
+    async def _ensure_loaded(self):
+        if self._loaded:
+            return
+        stored = await self.prefs.get("terms")
+        self._terms = json.loads(stored) if stored else {}
+        self._loaded = True
 
-    def save(self) -> None:
-        with open(self.file_path, "w", encoding="utf-8") as f:
-            json.dump({"terms": self._terms}, f, ensure_ascii=False, indent=4)
+    async def _save(self):
+        await self.prefs.set("terms", json.dumps(self._terms))
 
-    # --- Публичный API ---
-    def all(self) -> dict[str, str]:
+    async def all(self) -> dict[str, str]:
+        await self._ensure_loaded()
         return dict(self._terms)
 
-    def is_empty(self) -> bool:
+    async def is_empty(self) -> bool:
+        await self._ensure_loaded()
         return not self._terms
 
-    def add(self, term: str, meaning: str) -> bool:
-        """Возвращает True, если термин сохранён, False — если данные некорректны."""
-        term = term.strip()
-        meaning = meaning.strip()
+    async def add(self, term: str, meaning: str) -> bool:
+        await self._ensure_loaded()
+        term, meaning = term.strip(), meaning.strip()
         if not term or not meaning:
             return False
         self._terms[term] = meaning
-        self.save()
+        await self._save()
         return True
 
-    def delete(self, term: str) -> bool:
-        """Удаляет термин по названию. Возвращает True, если термин найден и удалён."""
+    async def delete(self, term: str) -> bool:
+        await self._ensure_loaded()
         if term in self._terms:
             del self._terms[term]
-            self.save()
+            await self._save()
             return True
         return False
 
-    def random_term(self) -> tuple[str, str] | None:
+    async def random_term(self) -> tuple[str, str] | None:
+        await self._ensure_loaded()
         if not self._terms:
             return None
         items = list(self._terms.items())
@@ -55,16 +53,13 @@ class TermStorage:
 
 
 class GameSession:
-    """Логика одной игровой сессии — выдача терминов и проверка ответов."""
-
     def __init__(self, storage: TermStorage):
         self.storage = storage
         self.current: tuple[str, str] | None = None
 
-    def next_term(self) -> tuple[str, str] | None:
-        self.current = self.storage.random_term()
+    async def next_term(self) -> tuple[str, str] | None:
+        self.current = await self.storage.random_term()
         return self.current
 
-    def reveal(self) -> str | None:
-        """Возвращает правильный ответ для текущего термина."""
+    async def reveal(self) -> str | None:
         return self.current[1] if self.current else None
