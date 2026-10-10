@@ -1,0 +1,6 @@
+[project]
+name = "TermMean"
+description = "Карточки с терминами"
+
+[tool.flet]
+product = "TermMean"
