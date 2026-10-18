@@ -44,6 +44,18 @@ class TermStorage:
             return True
         return False
 
+    async def add_bulk(self, pairs: dict[str, str]) -> int:
+        await self._ensure_loaded()
+        count = 0
+        for term, meaning in pairs.items():
+            term, meaning = term.strip(), meaning.strip()
+            if term and meaning:
+                self._terms[term] = meaning
+                count += 1
+        if count:
+            await self._save()
+        return count
+
     async def random_term(self) -> tuple[str, str] | None:
         await self._ensure_loaded()
         if not self._terms:

@@ -187,8 +187,96 @@ class TermTrainerUI:
                         self._wide_button("Сохранить", save),
                         self._wide_button("← Назад", self.show_menu),
                     ]),
+                    ft.Container(height=12),
+                    ft.TextButton(
+                        "Добавить списком",
+                        on_click=self.show_add_bulk,
+                    ),
                     ft.Container(msg, margin=ft.Margin(top=12)),
                 ], spacing=0),
+                padding=self._responsive_padding(),
+                width=400 if self._width() > 600 else None,
+            ),
+        )
+        self.page.update()
+
+    async def show_add_bulk(self, e=None):
+        terms_field = ft.TextField(
+            label="Термины (по одному на строку)",
+            multiline=True,
+            min_lines=10,
+            max_lines=20,
+            expand=True,
+        )
+        meanings_field = ft.TextField(
+            label="Значения (по одному на строку)",
+            multiline=True,
+            min_lines=10,
+            max_lines=20,
+            expand=True,
+        )
+        msg = ft.Text()
+
+        async def save_bulk(e=None):
+            terms = [
+                line.strip()
+                for line in terms_field.value.split("\n")
+                if line.strip()
+            ]
+            meanings = [
+                line.strip()
+                for line in meanings_field.value.split("\n")
+                if line.strip()
+            ]
+            if not terms or not meanings:
+                msg.color = ft.Colors.RED
+                msg.value = "Заполните оба поля."
+                self.page.update()
+                return
+            if len(terms) != len(meanings):
+                msg.color = ft.Colors.RED
+                msg.value = (
+                    f"Количество строк не совпадает: "
+                    f"{len(terms)} терминов и {len(meanings)} значений."
+                )
+                self.page.update()
+                return
+            pairs = dict(zip(terms, meanings))
+            count = await self.storage.add_bulk(pairs)
+            if count:
+                msg.color = ft.Colors.GREEN
+                msg.value = f"Сохранено {count} термин(ов)."
+                terms_field.value = ""
+                meanings_field.value = ""
+            else:
+                msg.color = ft.Colors.RED
+                msg.value = "Не удалось сохранить. Проверьте поля."
+            self.page.update()
+
+        self.page.controls.clear()
+        self.page.add(
+            ft.Container(
+                content=ft.Text(
+                    "Добавить списком",
+                    size=self._responsive_title_size(),
+                    weight=ft.FontWeight.BOLD,
+                    text_align=ft.TextAlign.CENTER,
+                ),
+                padding=self._responsive_padding(),
+            ),
+            ft.Container(height=16),
+            ft.Container(
+                content=ft.Column([
+                    terms_field,
+                    ft.Container(height=12),
+                    meanings_field,
+                    ft.Container(height=16),
+                    self._menu_column([
+                        self._wide_button("Сохранить", save_bulk),
+                        self._wide_button("← Назад", self.show_add),
+                    ]),
+                    ft.Container(msg, margin=ft.Margin(top=12)),
+                ], spacing=0, expand=True),
                 padding=self._responsive_padding(),
                 width=400 if self._width() > 600 else None,
             ),
