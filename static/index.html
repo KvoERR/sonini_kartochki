@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренажёр терминов</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Меню -->
+        <section id="screen-menu" class="screen active">
+            <h1 class="title">📚 Тренажёр терминов</h1>
+            <div class="menu-buttons">
+                <button class="btn btn-primary btn-wide" onclick="navigateTo('game')">🎮 Сыграть</button>
+                <button class="btn btn-primary btn-wide" onclick="navigateTo('add')">➕ Добавить термин</button>
+                <button class="btn btn-primary btn-wide" onclick="navigateTo('all')">📋 Все термины</button>
+            </div>
+        </section>
+
+        <!-- Игра -->
+        <section id="screen-game" class="screen">
+            <h2 class="title">Игра началась!</h2>
+            <div class="card-area">
+                <div class="card" onclick="flipCard()">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-icon">❓</div>
+                            <div class="card-text" id="card-term"></div>
+                        </div>
+                        <div class="card-back">
+                            <div class="card-icon">🔄</div>
+                            <div class="card-text" id="card-answer"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-nav">
+                <button class="arrow-btn" onclick="prevCard()" title="Предыдущая">◀</button>
+                <button class="arrow-btn" onclick="nextCard()" title="Следующая">▶</button>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-outline" onclick="navigateTo('menu')">← Назад</button>
+            </div>
+        </section>
+
+        <!-- Добавить термин -->
+        <section id="screen-add" class="screen">
+            <h2 class="title">Добавить термин</h2>
+            <div class="form">
+                <input type="text" id="add-term" placeholder="Термин" class="input">
+                <input type="text" id="add-meaning" placeholder="Значение" class="input">
+                <div class="form-buttons">
+                    <button class="btn btn-primary" onclick="saveTerm()">Сохранить</button>
+                    <button class="btn btn-outline" onclick="navigateTo('menu')">← Назад</button>
+                </div>
+                <button class="link-btn" onclick="navigateTo('add-bulk')">Добавить списком</button>
+            </div>
+            <div class="message" id="add-msg"></div>
+        </section>
+
+        <!-- Добавить списком -->
+        <section id="screen-add-bulk" class="screen">
+            <h2 class="title">Добавить списком</h2>
+            <div class="form form-bulk">
+                <textarea id="bulk-terms" class="textarea" placeholder="Термины (по одному на строку)"></textarea>
+                <textarea id="bulk-meanings" class="textarea" placeholder="Значения (по одному на строку)"></textarea>
+                <div class="form-buttons">
+                    <button class="btn btn-primary" onclick="saveBulk()">Сохранить</button>
+                    <button class="btn btn-outline" onclick="navigateTo('add')">← Назад</button>
+                </div>
+            </div>
+            <div class="message" id="bulk-msg"></div>
+        </section>
+
+        <!-- Все термины -->
+        <section id="screen-all" class="screen">
+            <h2 class="title">Все термины</h2>
+            <div id="terms-list" class="terms-list"></div>
+            <div class="nav-buttons">
+                <button class="btn btn-outline" onclick="navigateTo('menu')">← Назад</button>
+                <button class="btn btn-primary" onclick="navigateTo('add')">➕ Добавить</button>
+            </div>
+        </section>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
