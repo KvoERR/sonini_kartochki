@@ -4,43 +4,157 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Тренажёр терминов</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
+    <!-- Набор SVG-иконок -->
+    <svg class="svg-defs" aria-hidden="true" focusable="false">
+        <symbol id="icon-heart" viewBox="0 0 24 24">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z" fill="currentColor" stroke="none"/>
+        </symbol>
+        <symbol id="icon-sparkle" viewBox="0 0 24 24">
+            <path d="M12 2.5l1.9 6.1 6.1 1.9-6.1 1.9L12 18.5l-1.9-6.1L4 10.5l6.1-1.9z" fill="currentColor" stroke="none"/>
+            <circle cx="19.2" cy="4.8" r="1.3" fill="currentColor" stroke="none"/>
+        </symbol>
+        <symbol id="icon-flower" viewBox="0 0 24 24">
+            <g fill="currentColor" stroke="none">
+                <circle cx="12" cy="6" r="3.1"/>
+                <circle cx="17.3" cy="9.9" r="3.1"/>
+                <circle cx="15.3" cy="16" r="3.1"/>
+                <circle cx="8.7" cy="16" r="3.1"/>
+                <circle cx="6.7" cy="9.9" r="3.1"/>
+                <circle cx="12" cy="12" r="2.2" fill="#FFFFFF"/>
+            </g>
+        </symbol>
+        <symbol id="icon-star" viewBox="0 0 24 24">
+            <polygon points="12,2.6 14.9,8.5 21.4,9.4 16.7,14 17.8,20.5 12,17.4 6.2,20.5 7.3,14 2.6,9.4 9.1,8.5" fill="currentColor" stroke="none"/>
+        </symbol>
+        <symbol id="icon-play" viewBox="0 0 24 24">
+            <polygon points="8.5 5.5 19 12 8.5 18.5" fill="currentColor" stroke="none"/>
+        </symbol>
+        <symbol id="icon-plus" viewBox="0 0 24 24">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+        </symbol>
+        <symbol id="icon-cards" viewBox="0 0 24 24">
+            <rect x="4" y="5" width="12" height="14" rx="2.5"/>
+            <path d="M8 9.5h4M8 13h3"/>
+            <path d="M18.5 7.6a2 2 0 0 1 1.5 2V17a2 2 0 0 1-2 2"/>
+        </symbol>
+        <symbol id="icon-arrow-left" viewBox="0 0 24 24">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="11 6 5 12 11 18"/>
+        </symbol>
+        <symbol id="icon-chevron-left" viewBox="0 0 24 24">
+            <polyline points="15 5 8 12 15 19"/>
+        </symbol>
+        <symbol id="icon-chevron-right" viewBox="0 0 24 24">
+            <polyline points="9 5 16 12 9 19"/>
+        </symbol>
+        <symbol id="icon-help" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9.5"/>
+            <path d="M9.1 9.2a3 3 0 0 1 5.8 1c0 2-3 2.8-3 4.3"/>
+            <line x1="12" y1="17.2" x2="12.01" y2="17.2"/>
+        </symbol>
+        <symbol id="icon-refresh" viewBox="0 0 24 24">
+            <polyline points="21 4 21 9.5 15.5 9.5"/>
+            <polyline points="3 20 3 14.5 8.5 14.5"/>
+            <path d="M4.9 9A8 8 0 0 1 18.7 6.3L21 9.5M3 14.5l2.3 3.2A8 8 0 0 0 19.1 15"/>
+        </symbol>
+        <symbol id="icon-trash" viewBox="0 0 24 24">
+            <polyline points="4 7 6 7 20 7"/>
+            <path d="M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2"/>
+            <path d="M6.5 7l.8 11.5A2 2 0 0 0 9.3 20.4h5.4a2 2 0 0 0 2-1.9L17.5 7"/>
+            <line x1="10" y1="11" x2="10" y2="16.5"/>
+            <line x1="14" y1="11" x2="14" y2="16.5"/>
+        </symbol>
+    </svg>
+
+    <!-- Декоративный фон -->
+    <div class="bg-decor" aria-hidden="true">
+        <svg class="decor decor-1" viewBox="0 0 24 24"><use href="#icon-heart"/></svg>
+        <svg class="decor decor-2" viewBox="0 0 24 24"><use href="#icon-sparkle"/></svg>
+        <svg class="decor decor-3" viewBox="0 0 24 24"><use href="#icon-flower"/></svg>
+        <svg class="decor decor-4" viewBox="0 0 24 24"><use href="#icon-star"/></svg>
+        <svg class="decor decor-5" viewBox="0 0 24 24"><use href="#icon-heart"/></svg>
+        <svg class="decor decor-6" viewBox="0 0 24 24"><use href="#icon-sparkle"/></svg>
+        <span class="blob blob-1"></span>
+        <span class="blob blob-2"></span>
+        <span class="blob blob-3"></span>
+    </div>
+
     <div class="app">
         <!-- Меню -->
         <section id="screen-menu" class="screen active">
-            <h1 class="title">📚 Тренажёр терминов</h1>
-            <div class="menu-buttons">
-                <button class="btn btn-primary btn-wide" onclick="navigateTo('game')">🎮 Сыграть</button>
-                <button class="btn btn-primary btn-wide" onclick="navigateTo('add')">➕ Добавить термин</button>
-                <button class="btn btn-primary btn-wide" onclick="navigateTo('all')">📋 Все термины</button>
+            <div class="menu-card">
+                <div class="menu-badge">
+                    <svg class="icon icon-xs"><use href="#icon-sparkle"/></svg>
+                    <span>твои карточки</span>
+                    <svg class="icon icon-xs"><use href="#icon-sparkle"/></svg>
+                </div>
+                <h1 class="title title-main">Тренажёр терминов</h1>
+                <p class="subtitle">Учись играючи — карточки уже ждут!</p>
+                <div class="menu-buttons">
+                    <button class="btn btn-primary btn-wide" onclick="navigateTo('game')">
+                        <svg class="icon"><use href="#icon-play"/></svg>
+                        Сыграть
+                    </button>
+                    <button class="btn btn-secondary-soft btn-wide" onclick="navigateTo('add')">
+                        <svg class="icon"><use href="#icon-plus"/></svg>
+                        Добавить термин
+                    </button>
+                    <button class="btn btn-secondary-soft btn-wide" onclick="navigateTo('all')">
+                        <svg class="icon"><use href="#icon-cards"/></svg>
+                        Все термины
+                    </button>
+                </div>
             </div>
         </section>
 
         <!-- Игра -->
         <section id="screen-game" class="screen">
-            <h2 class="title">Игра началась!</h2>
+            <div class="screen-head">
+                <h2 class="title">Игра началась!</h2>
+                <p class="subtitle">
+                    Нажми на карточку, чтобы перевернуть
+                    <svg class="icon icon-heart-sub"><use href="#icon-heart"/></svg>
+                </p>
+            </div>
             <div class="card-area">
                 <div class="card" onclick="flipCard()">
                     <div class="card-inner">
                         <div class="card-front">
-                            <div class="card-icon">❓</div>
+                            <div class="card-icon">
+                                <svg><use href="#icon-help"/></svg>
+                            </div>
                             <div class="card-text" id="card-term"></div>
                         </div>
                         <div class="card-back">
-                            <div class="card-icon">🔄</div>
+                            <div class="card-icon">
+                                <svg><use href="#icon-refresh"/></svg>
+                            </div>
                             <div class="card-text" id="card-answer"></div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="card-nav">
-                <button class="arrow-btn" onclick="prevCard()" title="Предыдущая">◀</button>
-                <button class="arrow-btn" onclick="nextCard()" title="Следующая">▶</button>
+                <button class="arrow-btn" onclick="prevCard()" title="Предыдущая">
+                    <svg><use href="#icon-chevron-left"/></svg>
+                </button>
+                <button class="arrow-btn" onclick="nextCard()" title="Следующая">
+                    <svg><use href="#icon-chevron-right"/></svg>
+                </button>
             </div>
             <div class="nav-buttons">
-                <button class="btn btn-outline" onclick="navigateTo('menu')">← Назад</button>
+                <button class="btn btn-outline" onclick="navigateTo('menu')">
+                    <svg class="icon"><use href="#icon-arrow-left"/></svg>
+                    Назад
+                </button>
             </div>
         </section>
 
@@ -52,7 +166,10 @@
                 <input type="text" id="add-meaning" placeholder="Значение" class="input">
                 <div class="form-buttons">
                     <button class="btn btn-primary" onclick="saveTerm()">Сохранить</button>
-                    <button class="btn btn-outline" onclick="navigateTo('menu')">← Назад</button>
+                    <button class="btn btn-outline" onclick="navigateTo('menu')">
+                        <svg class="icon"><use href="#icon-arrow-left"/></svg>
+                        Назад
+                    </button>
                 </div>
                 <button class="link-btn" onclick="navigateTo('add-bulk')">Добавить списком</button>
             </div>
@@ -67,7 +184,10 @@
                 <textarea id="bulk-meanings" class="textarea" placeholder="Значения (по одному на строку)"></textarea>
                 <div class="form-buttons">
                     <button class="btn btn-primary" onclick="saveBulk()">Сохранить</button>
-                    <button class="btn btn-outline" onclick="navigateTo('add')">← Назад</button>
+                    <button class="btn btn-outline" onclick="navigateTo('add')">
+                        <svg class="icon"><use href="#icon-arrow-left"/></svg>
+                        Назад
+                    </button>
                 </div>
             </div>
             <div class="message" id="bulk-msg"></div>
@@ -78,11 +198,17 @@
             <h2 class="title">Все термины</h2>
             <div id="terms-list" class="terms-list"></div>
             <div class="nav-buttons">
-                <button class="btn btn-outline" onclick="navigateTo('menu')">← Назад</button>
-                <button class="btn btn-primary" onclick="navigateTo('add')">➕ Добавить</button>
+                <button class="btn btn-outline" onclick="navigateTo('menu')">
+                    <svg class="icon"><use href="#icon-arrow-left"/></svg>
+                    Назад
+                </button>
+                <button class="btn btn-primary" onclick="navigateTo('add')">
+                    <svg class="icon"><use href="#icon-plus"/></svg>
+                    Добавить
+                </button>
             </div>
         </section>
     </div>
-    <script src="app.js"></script>
+    <script src="app.js?v=2"></script>
 </body>
 </html>

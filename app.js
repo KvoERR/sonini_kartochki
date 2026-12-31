@@ -271,7 +271,9 @@ function loadAllTerms() {
                 <div class="term-name">${escapeHtml(term)}</div>
                 <div class="term-meaning">${escapeHtml(meaning)}</div>
             </div>
-            <button class="term-delete" data-term="${escapeAttr(term)}" title="Удалить">🗑</button>
+            <button class="term-delete" data-term="${escapeAttr(term)}" title="Удалить">
+                <svg class="icon" viewBox="0 0 24 24"><use href="#icon-trash"/></svg>
+            </button>
         </div>
     `).join('');
 }
